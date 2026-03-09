@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jurnal Ibadah Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f0f4f8;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .custom-checkbox {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: #059669;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <!-- Header -->
+    <header class="bg-emerald-600 text-white p-6 shadow-lg rounded-b-3xl">
+        <h1 class="text-2xl font-bold text-center">Jurnal Ibadah Digital</h1>
+        <p id="current-date" class="text-center text-emerald-100 text-sm mt-1"></p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-md mx-auto p-4 mt-4">
+        
+        <!-- Tab 1: Sholat 5 Waktu -->
+        <section id="fardhu" class="tab-content active">
+            <div class="glass-card rounded-2xl p-6 shadow-sm border border-emerald-100">
+                <h2 class="text-xl font-bold text-emerald-800 mb-4 flex items-center">
+                    <span class="mr-2">🕌</span> Sholat 5 Waktu
+                </h2>
+                <div class="space-y-4" id="list-fardhu">
+                    <!-- Iterated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 2: Juz 30 -->
+        <section id="juz30" class="tab-content">
+            <div class="glass-card rounded-2xl p-6 shadow-sm">
+                <h2 class="text-xl font-bold text-emerald-800 mb-4 flex items-center">
+                    <span class="mr-2">📖</span> Progres Juz 30
+                </h2>
+                <div class="grid grid-cols-1 gap-3 max-h-[60vh] overflow-y-auto pr-2" id="list-juz30">
+                    <!-- Iterated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 3: Sholat Sunnah -->
+        <section id="sunnah" class="tab-content">
+            <div class="glass-card rounded-2xl p-6 shadow-sm">
+                <h2 class="text-xl font-bold text-emerald-800 mb-4 flex items-center">
+                    <span class="mr-2">✨</span> Sholat Sunnah
+                </h2>
+                <div class="space-y-4" id="list-sunnah">
+                    <!-- Iterated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 4: Profil -->
+        <section id="profil" class="tab-content">
+            <div class="glass-card rounded-2xl p-8 shadow-sm text-center">
+                <div class="w-24 h-24 bg-emerald-100 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl shadow-inner">
+                    👤
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800" id="display-name">Hamba Allah</h2>
+                <p class="text-emerald-600 font-medium mb-6">Pejuang Istiqomah</p>
+                
+                <div class="space-y-4 text-left">
+                    <div>
+                        <label class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Nama Lengkap</label>
+                        <input type="text" id="input-name" placeholder="Masukkan nama..." class="w-full mt-1 p-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-emerald-500 outline-none transition-all">
+                    </div>
+                    <div>
+                        <label class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Target Hari Ini</label>
+                        <textarea id="input-target" rows="3" placeholder="Apa target ibadahmu hari ini?" class="w-full mt-1 p-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-emerald-500 outline-none transition-all"></textarea>
+                    </div>
+                    <button onclick="saveProfile()" class="w-full bg-emerald-600 text-white font-bold py-3 rounded-xl shadow-lg hover:bg-emerald-700 transition-colors">Simpan Perubahan</button>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-gray-100 italic text-gray-500 text-sm">
+                    "Sesungguhnya amalan yang paling dicintai Allah adalah yang rutin dilakukan meskipun sedikit."
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-6 py-3 flex justify-between items-center z-50">
+        <button onclick="switchTab('fardhu')" class="nav-item flex flex-col items-center text-emerald-600">
+            <span class="text-xl">🕌</span>
+            <span class="text-[10px] font-bold mt-1">Fardhu</span>
+        </button>
+        <button onclick="switchTab('juz30')" class="nav-item flex flex-col items-center text-gray-400">
+            <span class="text-xl">📖</span>
+            <span class="text-[10px] font-bold mt-1">Juz 30</span>
+        </button>
+        <button onclick="switchTab('sunnah')" class="nav-item flex flex-col items-center text-gray-400">
+            <span class="text-xl">✨</span>
+            <span class="text-[10px] font-bold mt-1">Sunnah</span>
+        </button>
+        <button onclick="switchTab('profil')" class="nav-item flex flex-col items-center text-gray-400">
+            <span class="text-xl">👤</span>
+            <span class="text-[10px] font-bold mt-1">Profil</span>
+        </button>
+    </nav>
+
+    <script>
+        // Data Configuration
+        const fardhuData = ["Subuh", "Dzuhur", "Ashar", "Maghrib", "Isya"];
+        const sunnahData = ["Tahajjud", "Dhuha", "Rawatib", "Witir", "Hajat"];
+        const juz30Data = [
+            "An-Naba", "An-Nazi'at", "Abasa", "At-Takwir", "Al-Infitar", "Al-Mutaffifin", 
+            "Al-Inshiqaq", "Al-Buruj", "At-Tariq", "Al-A'la", "Al-Ghashiyah", "Al-Fajr", 
+            "Al-Balad", "Ash-Shams", "Al-Lail", "Ad-Duha", "Ash-Sharh", "At-Tin", 
+            "Al-'Alaq", "Al-Qadr", "Al-Bayyinah", "Az-Zalzalah", "Al-'Adiyat", "Al-Qari'ah", 
+            "At-Takathur", "Al-'Asr", "Al-Humazah", "Al-Fil", "Quraysh", "Al-Ma'un", 
+            "Al-Kawthar", "Al-Kafirun", "An-Nasr", "Al-Masad", "Al-Ikhlas", "Al-Falaq", "An-Nas"
+        ];
+
+        // UI Helpers
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            // Update Nav Icons Styling
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('text-emerald-600');
+                item.classList.add('text-gray-400');
+            });
+            event.currentTarget.classList.add('text-emerald-600');
+            event.currentTarget.classList.remove('text-gray-400');
+        }
+
+        function createCheckboxList(containerId, data, storageKey) {
+            const container = document.getElementById(containerId);
+            const savedData = JSON.parse(localStorage.getItem(storageKey) || "{}");
+
+            data.forEach(item => {
+                const div = document.createElement('div');
+                div.className = "flex items-center justify-between p-4 bg-white rounded-xl border border-gray-100 hover:shadow-sm transition-shadow";
+                
+                const isChecked = savedData[item] ? 'checked' : '';
+                
+                div.innerHTML = `
+                    <span class="font-medium text-gray-700">${item}</span>
+                    <input type="checkbox" class="custom-checkbox" onchange="saveProgress('${storageKey}', '${item}', this.checked)" ${isChecked}>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function saveProgress(key, item, value) {
+            const current = JSON.parse(localStorage.getItem(key) || "{}");
+            current[item] = value;
+            localStorage.setItem(key, JSON.stringify(current));
+        }
+
+        function saveProfile() {
+            const name = document.getElementById('input-name').value;
+            const target = document.getElementById('input-target').value;
+            
+            localStorage.setItem('profile_name', name);
+            localStorage.setItem('profile_target', target);
+            
+            document.getElementById('display-name').innerText = name || "Hamba Allah";
+            alert("Profil berhasil diperbarui!");
+        }
+
+        function loadProfile() {
+            const name = localStorage.getItem('profile_name') || "";
+            const target = localStorage.getItem('profile_target') || "";
+            
+            document.getElementById('input-name').value = name;
+            document.getElementById('input-target').value = target;
+            document.getElementById('display-name').innerText = name || "Hamba Allah";
+        }
+
+        // Initialize App
+        window.onload = () => {
+            // Set Date
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('current-date').innerText = new Date().toLocaleDateString('id-ID', options);
+
+            // Render Lists
+            createCheckboxList('list-fardhu', fardhuData, 'data_fardhu');
+            createCheckboxList('list-sunnah', sunnahData, 'data_sunnah');
+            createCheckboxList('list-juz30', juz30Data, 'data_juz30');
+
+            // Load Profile
+            loadProfile();
+        };
+    </script>
+</body>
+</html>
